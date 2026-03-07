@@ -106,7 +106,7 @@ mdt_2025_zip_file_path = os.path.join(mdt_2025_dir_path, "MyDailyTravelData.zip"
 logging.info("Unzipping 2025 data")
 with ZipFile(mdt_2025_zip_file_path, "r") as zip_ref:
     zip_ref.extractall(mdt_2025_dir_path)
-
+"""
 # remove old zip file
 os.remove(mdt_2025_zip_file_path)
 # also remove any files that do not end with csv (excluding shapefile)
@@ -117,7 +117,7 @@ for file in os.listdir(mdt_2025_dir_path):
         and not file.endswith(".zip")
     ):
         os.remove(os.path.join(mdt_2025_dir_path, file))
-
+"""
 
 # 2018 unzip
 mdt_2018_dir_path = os.path.join(project_dir_path, "input_data", "mdt_2018")
@@ -127,6 +127,7 @@ logging.info("Unzipping 2018 data")
 with ZipFile(mdt_2018_zip_file_path, "r") as zip_ref:
     zip_ref.extractall(mdt_2018_dir_path)
 
+"""
 # same thing remove old zip and any non csv files (except excel files)
 os.remove(mdt_2018_zip_file_path)
 for file in os.listdir(mdt_2018_dir_path):
@@ -136,5 +137,6 @@ for file in os.listdir(mdt_2018_dir_path):
         and not file.endswith(".xlsx")
     ):
         os.remove(os.path.join(mdt_2018_dir_path, file))
+"""
 
 logging.info("Extracted 2018 and 2025 data")
